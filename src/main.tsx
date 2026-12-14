@@ -1,3 +1,4 @@
+import Icon from './Icon'
 import { createRoot } from 'react-dom/client'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import HeroExperience from './HeroExperience'
@@ -36,7 +37,7 @@ function App() {
     <header>
       <button className="menu" onClick={()=>menu.current?.showModal()}><i/>Меню</button>
       <a className="logo" href="#home" aria-label="МойДетейл, наверх">Мой<span>Детейл</span></a>
-      <button className="line" onClick={()=>book()}>Записаться ↗</button>
+      <button className="line" onClick={()=>book()}>Записаться <Icon/></button>
     </header>
     <main>
       <HeroExperience reduced={reduced}/>
@@ -45,8 +46,8 @@ function App() {
         <div>
           <h2>МойДетейл</h2>
           <p>Мы на Южной, 5В, в здании «Крепость». Пока автомобиль на мойке, можно выпить кофе и поработать в зоне ожидания с Wi-Fi.</p>
-          <a className="line" href={maps} target="_blank" rel="noreferrer">Показать на карте ↗</a>
-          <a className="line" href={maps+'reviews/'}>★ 5,0 · Хорошее место 2026</a>
+          <a className="line" href={maps} target="_blank" rel="noreferrer">Показать на карте <Icon/></a>
+          <a className="line" href={maps+'reviews/'}><Icon name="star"/> 5,0 · Хорошее место 2026</a>
         </div>
       </section>
       <PriceList index={index} change={setIndex} book={book}/>
@@ -54,7 +55,7 @@ function App() {
         {services.map(({name,text,photo})=>
           <article key={photo}>
             <div><h2>{name}</h2><p>{text}</p>
-              <button className="line" onClick={()=>book(name)}>Узнать стоимость ↗</button>
+              <button className="line" onClick={()=>book(name)}>Узнать стоимость <Icon/></button>
             </div>
             <div className="shot"><img loading="lazy" src={media+'detail/'+photo+'.webp'} alt=""/></div>
           </article>)}
@@ -63,14 +64,14 @@ function App() {
     </main>
     <ClosingSection book={()=>book()}/>
     <dialog ref={menu} aria-label="Меню" onClick={e=>{if(e.target===e.currentTarget) menu.current?.close()}}>
-      <button className="close" aria-label="Закрыть" onClick={()=>menu.current?.close()}>×</button>
+      <button className="close" aria-label="Закрыть" onClick={()=>menu.current?.close()}><Icon name="close"/></button>
       <nav onClick={()=>menu.current?.close()}>
         <a href="#home">Главная</a><a href="#studio">Студия</a>
         <a href="#prices">Цены на мойку</a><a href="#services">Детейлинг</a><a href="#contact">Контакты</a>
       </nav>
     </dialog>
     <dialog ref={booking} aria-labelledby="book">
-      <button className="close" aria-label="Закрыть" onClick={()=>booking.current?.close()}>×</button>
+      <button className="close" aria-label="Закрыть" onClick={()=>booking.current?.close()}><Icon name="close"/></button>
       <h2 id="book">Запись</h2>
       <label>Автомобиль<input value={model} placeholder="Марка и модель" onChange={e=>setModel(e.target.value)}/></label>
       <label>Услуга<select value={service} onChange={e=>setService(e.target.value)}>
@@ -79,8 +80,8 @@ function App() {
       </select></label>
       <p>Выберите мессенджер и отправьте сообщение. Администратор подтвердит время и стоимость.</p>
       <div className="channels">
-        <a className="line" href={'https://wa.me/79303778888?text='+draft} target="_blank" rel="noreferrer">WhatsApp ↗</a>
-        <a className="line" href={'https://t.me/detailingwashnk?text='+draft} target="_blank" rel="noreferrer">Telegram ↗</a>
+        <a className="line" href={'https://wa.me/79303778888?text='+draft} target="_blank" rel="noreferrer">WhatsApp <Icon/></a>
+        <a className="line" href={'https://t.me/detailingwashnk?text='+draft} target="_blank" rel="noreferrer">Telegram <Icon/></a>
       </div>
       <a className="call" href={tel}>{phone}</a>
       <small>{hours}</small>

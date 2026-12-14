@@ -1,3 +1,4 @@
+import Icon from './Icon'
 import { useLayoutEffect, useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { classes, prices } from './prices'
@@ -24,7 +25,7 @@ export default function PriceList({index, change, book}: {
     const value = values[index]
     return value && <button className="rate" key={name} onClick={()=>book(name)}>
       <span>{name}{description && <small>{description}</small>}</span>
-      <span>{value.toLocaleString('ru-RU')} ₽ ↗</span>
+      <span>{value.toLocaleString('ru-RU')} ₽ <Icon/></span>
     </button>
   }
   return <section id="prices" ref={section}>
@@ -35,7 +36,7 @@ export default function PriceList({index, change, book}: {
           {classes.map((c,i)=><option key={c} value={i}>{c}</option>)}
         </select>
       </label>
-      <a className="line" href={maps+'prices/'}>Прайс на Яндекс Картах ↗</a>
+      <a className="line" href={maps+'prices/'}>Прайс на Яндекс Картах <Icon/></a>
     </div>
     <div>
       {prices.slice(-4).map((item,i)=>row(item,descriptions[i]))}

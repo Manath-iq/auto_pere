@@ -4,8 +4,12 @@ import { useScrollVideo } from './useScrollVideo'
 
 export default function HeroExperience({ reduced }: {reduced:boolean}) {
   const scene = useRef<HTMLElement>(null)
+  const [frames, setFrames] = useState(() =>
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  )
   const [failed, setFailed] = useState(false)
-  const fail = useCallback(() => setFailed(true), [])
+  const fail = useCallback(() => frames ? setFailed(true) : setFrames(true), [frames])
   const enabled = !failed && !reduced
   useScrollVideo(scene, enabled, fail)
   const [source] = useState(() => media + 'hero/' + (innerWidth < 768 ? 'mobile' : 'desktop') + '.mp4')
@@ -13,8 +17,9 @@ export default function HeroExperience({ reduced }: {reduced:boolean}) {
     <div className="stage">
       <div className="film">
         <img src={media+'hero/first.webp'} alt="" fetchPriority="high"/>
-        {enabled && <video aria-hidden="true" muted playsInline preload="auto" src={source}
-          poster={media+'hero/first.webp'} onError={fail}/>}
+        {enabled && (frames ? <canvas width="960" height="540" aria-hidden="true"/> :
+          <video aria-hidden="true" muted playsInline preload="auto" src={source}
+          poster={media+'hero/first.webp'} onError={fail}/>)}
       </div>
       <div className="opening">
         <h1>Детейлинг<br/>и автомойка</h1>
