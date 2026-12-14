@@ -17,12 +17,12 @@ export default function HeroExperience({ reduced }: {reduced:boolean}) {
           poster={media+'hero/first.webp'} onError={fail}/>}
       </div>
       <div className="opening">
-        <h1>Детейлинг<br/>автомобилей</h1>
-        <a href="#studio">Кузов, защитные плёнки<br/>и уход за салоном
+        <h1>Детейлинг<br/>и автомойка</h1>
+        <a href="#studio">Нижнекамск, Южная, 5В<br/>Ежедневно с 8:00 до 22:00
           <svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 1v28m-6-7 6 7 6-7"/></svg>
         </a>
       </div>
-      {enabled && <h2 className="inside">Всё начинается<br/>со света</h2>}
+      {enabled && <h2 className="inside">МойДетейл<br/>на Южной</h2>}
     </div>
   </section>
 }

@@ -16,6 +16,8 @@ export default function PerformanceStatement({reduced}: {reduced:boolean}) {
     const cars = Array.from(stage.querySelectorAll('img'))
     // A single, absolute position per car also works after resize and reverse scroll.
     const draw = (progress:number) => {
+      const clearance = Math.abs(progress - .5)
+      stage.style.setProperty('--title-opacity', String(Math.min(1, Math.max(0, (clearance - .26) / .12))))
       cars.forEach((car,i) => {
         const shift = [.055, 0, -.055][i] * Math.sin(Math.PI * progress)
         const y = stage.clientHeight - (stage.clientHeight + car.offsetHeight) * (progress + shift)
@@ -26,7 +28,10 @@ export default function PerformanceStatement({reduced}: {reduced:boolean}) {
       trigger:host, start:'top top', end:'bottom bottom',
       onUpdate:self => draw(self.progress), onRefresh:self => draw(self.progress),
     })
-    return () => cars.forEach(car => car.style.removeProperty('transform'))
+    return () => {
+      stage.style.removeProperty('--title-opacity')
+      cars.forEach(car => car.style.removeProperty('transform'))
+    }
   }, {scope:section, dependencies:[reduced], revertOnUpdate:true})
   return <section ref={section} className="pass" aria-label="Завершение работ">
     <div className="runway">

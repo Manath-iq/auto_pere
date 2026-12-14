@@ -24,7 +24,7 @@ header>*{pointer-events:auto}
 header,.line,footer>a{font-size:max(13px,.89rem);letter-spacing:.015em}
 .menu{display:flex;align-items:center;gap:12px;min-height:44px}
 .menu i{width:26px;height:7px;border-block:1px solid}
-.logo{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.22em}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(18px,2vw,36px);font-weight:800;letter-spacing:-.055em;white-space:nowrap}
 .line{display:inline-block;padding:.65rem 0;position:relative}
 .line:after{content:'';position:absolute;bottom:.4rem;left:0;right:0;height:1px;background:currentColor;opacity:.65;transform-origin:left;transition:transform .35s}
 .line:hover:after{transform:scaleX(.4)}
@@ -54,8 +54,8 @@ article h2{font-size:4.7vw;text-wrap:balance}
 footer{height:100svh;position:relative;text-align:center;overflow:hidden}
 footer img{position:absolute;bottom:0;left:0;height:87%;width:100%;object-fit:cover;mask-image:linear-gradient(transparent,#000 25%,#000 78%,transparent)}
 footer div{position:relative;top:17%}
-footer button{margin-top:1.3rem}
-footer>a{position:absolute;left:50%;bottom:4%;transform:translateX(-50%)}
+footer button.line{display:block;margin:.6rem auto}
+
 dialog{margin:auto;background:var(--ink);width:min(92vw,35rem);padding:4rem 3rem 2rem;max-height:92svh}
 dialog::backdrop{background:#000c}
 .close{position:absolute;right:1rem;top:.5rem;font-size:2rem;width:44px}
@@ -63,7 +63,7 @@ dialog h2,nav{font-size:clamp(28px,5vw,45px);text-align:center;margin-bottom:2re
 nav a{display:block;padding:.6rem 0}
 label,small{display:block;margin-top:1.2rem;color:#c7c3c0}
 input,select{display:block;width:100%;background:var(--ink);border-bottom:1px solid #fff4;color:white;font-size:16px;padding:.65rem 0}
-form p{min-height:5em;font-size:.95rem;margin-bottom:.6rem}
+dialog p{font-size:.95rem;margin-bottom:.6rem}
 .progress{position:fixed;inset:auto 0 0;height:2px;background:#fffd;transform-origin:left;transform:scaleX(0)}
 @keyframes progress{to{transform:scaleX(1)}}
 @keyframes reveal{from{transform:translateY(-28%)}to{transform:translateY(0)}}
@@ -83,8 +83,7 @@ form p{min-height:5em;font-size:.95rem;margin-bottom:.6rem}
 }
 @media(max-aspect-ratio:1/1),(max-width:800px){
   header{padding:1.1rem var(--edge) 2rem}
-  .logo{font-size:8px}
-  .logo svg{width:38px}
+  .logo{font-size:clamp(16px,5vw,25px)}
   .menu{gap:7px}
   .menu i{width:19px}
   h1,h2,article h2{font-size:min(11vw,7.4svh)}
@@ -99,15 +98,54 @@ form p{min-height:5em;font-size:.95rem;margin-bottom:.6rem}
   article{flex-direction:column-reverse;padding:0 0 6rem;gap:2.5rem}
   article img{height:min(92vw,58svh)}
   article>div:first-child{padding:0 7vw;align-self:stretch}
-  .runway img{width:99vw;max-width:none}
-  .runway img:first-of-type{right:61%}
-  .runway img:last-of-type{left:61%}
+  .runway{--car-width:min(62vw,80svh);--side-edge:calc(50% + var(--car-width) * .37)}
+  .runway img{width:var(--car-width)}
+  .runway h2{opacity:var(--title-opacity,1)}
+  .runway img:first-of-type{right:var(--side-edge)}
+  .runway img:last-of-type{left:var(--side-edge)}
   footer img{height:78%}
-  footer div{top:21%}
+  footer div{top:16%}
   dialog{padding:4rem 1.5rem 1.5rem}
 }
 @media(prefers-reduced-motion:reduce){
   .pass{height:auto}
   .runway{height:70svh;flex-direction:column;justify-content:start;padding-top:6svh}
   .runway img{top:auto;bottom:0;transform:none;width:min(52vw,62svh)}
+}
+@font-face{font-family:Manrope;src:url('@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2');font-weight:800;font-display:swap}
+.logo span,.channels,.rate:hover,summary:hover{color:#30c3c6}
+#studio .line,.address,.call{display:block;width:fit-content}
+#studio .line+.line{margin-top:.7rem;font-size:.84rem}
+#prices{display:grid;grid-template-columns:40% 1fr;gap:6vw;background:var(--ink);padding:16svh 9vw;align-items:start}
+#prices>div:first-child{position:sticky;top:18svh}
+#prices h2{font-size:4.7vw;transform-origin:left}
+#prices label{margin:2rem 0 1rem;max-width:23rem}
+.rate,summary{border-top:1px solid #ffffff36;cursor:pointer;padding:1.25rem 0}
+.rate,.channels,.social{display:flex;justify-content:space-between;gap:1rem}
+.rate{width:100%;text-align:left}
+.rate span+span{white-space:nowrap}
+.rate small{margin-top:.55rem;max-width:38ch;line-height:1.45}
+details{border-bottom:1px solid #ffffff36}
+#prices>div+div>.rate{font-size:1.13rem}
+.address{margin:.8rem auto 0}
+footer .social{position:absolute;top:auto;bottom:4%;width:100%;justify-content:center;gap:4vw;font-size:max(12px,.9rem)}
+.call{margin-top:1.6rem;font-size:1.4rem}
+.call+small{margin-top:.2rem}
+.channels{justify-content:start;gap:2rem}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+  #prices{display:block;padding:7rem 7vw}
+  #prices>div:first-child{position:static;margin-bottom:2rem}
+  #prices h2{font-size:10vw}
+  #prices>div+div>.rate{font-size:1rem}
+  footer h2{font-size:min(9vw,7svh)}
+  footer img{height:71%}
+  #studio h2{font-size:10vw}
+}
+@media(max-height:560px){
+  footer{min-height:550px}
+  footer img{height:65%}
+  header{padding:8px var(--edge) 20px}
+  .opening a{bottom:1%;font-size:11px;gap:0}
+  .opening svg{height:19px}
+  #prices>div:first-child{position:static}
 }

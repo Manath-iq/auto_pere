@@ -1,12 +1,19 @@
-import { media } from './config'
+import { media, maps, phone, tel, hours } from './config'
 
 export default function ClosingSection({book}: {book:()=>void}) {
   return <footer id="contact">
     <img src={media+'detail/rear.webp'} alt="" loading="lazy"/>
     <div>
-      <h2>Запись в ателье</h2>
-      <button className="line" onClick={book}>Обсудить автомобиль ↗</button>
+      <h2><a href={tel}>{phone}</a></h2>
+      <a className="address" href={maps} target="_blank" rel="noreferrer">Нижнекамск, Южная, 5В ↗</a>
+      {hours}
+      <button className="line" onClick={book}>Записаться в МойДетейл ↗</button>
     </div>
-    <a href="#home">Наверх ↑</a>
+    <div className="social">
+      <a href="https://t.me/detailingwash">Telegram</a>
+      <a href="https://vk.ru/avto.moykaa">ВКонтакте</a>
+      <a href={maps+'reviews/'}>Отзывы</a>
+      <a href="#home">Наверх ↑</a>
+    </div>
   </footer>
 }
