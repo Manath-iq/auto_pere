@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/auto_pere/' : '/',
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/auto_pere/' : '/',
   plugins: [react(), tailwind()],
 }))

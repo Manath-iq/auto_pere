@@ -1,54 +1,51 @@
-import { useCallback, useEffect, useRef, type RefObject } from 'react'
-import { hero } from './config'
+import { useLayoutEffect, type RefObject } from 'react'
 
-// Keep only the latest requested frame while the decoder is busy.
-// Uses fastSeek() on Safari iOS for smooth scrubbing.
-export function useScrollVideo(ref: RefObject<HTMLVideoElement | null>, enabled: boolean) {
-  const target = useRef(0)
-  const schedule = useRef<() => void>(() => {})
-  useEffect(() => {
-    const video = ref.current
-    if (!video || !enabled) return
-    let raf = 0
-    const hasFastSeek = typeof (video as any).fastSeek === 'function'
-    const seek = () => {
-      raf = 0
-      if (video.error || video.readyState < 2 || !Number.isFinite(video.duration)) return
-      // On iOS fastSeek, don't gate on video.seeking — Safari keeps seeking=true too long
-      if (!hasFastSeek && video.seeking) return
-      const last = Math.max(0, Math.round(video.duration * hero.fps) - 1)
-      const time = Math.round(target.current * last) / hero.fps
-      const threshold = hasFastSeek ? 1 / hero.fps : 0.5 / hero.fps
-      if (Math.abs(video.currentTime - time) >= threshold) {
-        try {
-          if (hasFastSeek) {
-            (video as any).fastSeek(time)
-          } else {
-            video.currentTime = time
-          }
-        } catch {
-          video.currentTime = time
-        }
-      }
+export function useScrollVideo(scene: RefObject<HTMLElement | null>, enabled: boolean, fail: () => void) {
+  useLayoutEffect(() => {
+    const host = scene.current
+    const video = host?.querySelector('video')
+    if (!host || !video || !enabled) return
+    const opening = host.querySelector<HTMLElement>('.opening')!
+    let target = 0
+    const fps = 24
+    // Finish the current decode first. fastSeek can land several frames away.
+    function seek() {
+      if (!video || video.seeking || video.readyState < 2 || !Number.isFinite(video.duration)) return
+      const last = Math.max(0, Math.round(video.duration * fps) - 1)
+      const time = Math.round(target * last) / fps
+      if (Math.abs(video.currentTime - time) > 0.5 / fps) video.currentTime = time
     }
-    // On iOS, fastSeek is non-blocking — no need to wait for 'seeked'
-    const events = hasFastSeek
-      ? ['loadedmetadata', 'loadeddata', 'canplay']
-      : ['loadedmetadata', 'loadeddata', 'canplay', 'seeked']
-    const queue = () => { if (!raf) raf = requestAnimationFrame(seek) }
-    schedule.current = queue
-    events.forEach(event => video.addEventListener(event, queue))
-    // Kick-start loading on iOS where preload="auto" is ignored
-    if (video.readyState < 1) video.load()
-    queue()
+    const render = () => {
+      const {top, height} = host.getBoundingClientRect()
+      const progress = Math.min(1, Math.max(0, -top / (height - opening.offsetHeight)))
+      target = Math.min(1, progress / .9)
+      opening.inert = progress > .15
+      host.style.setProperty('--exit', String(Math.min(1, progress / .18)))
+      host.style.setProperty('--end', String(Math.max(0, (progress - .68) / .32)))
+      seek()
+    }
+    const timer = window.setTimeout(() => {
+      if (video.readyState < 2) fail()
+    }, 9000)
+    const resize = new ResizeObserver(render)
+    resize.observe(host)
+    window.addEventListener('scroll', render, {passive:true})
+    window.addEventListener('pageshow', render)
+    video.addEventListener('seeked', seek)
+    video.addEventListener('loadeddata', seek)
+    video.addEventListener('canplay', seek)
+    render()
     return () => {
-      cancelAnimationFrame(raf)
-      schedule.current = () => {}
-      events.forEach(event => video.removeEventListener(event, queue))
+      clearTimeout(timer)
+      resize.disconnect()
+      window.removeEventListener('scroll', render)
+      window.removeEventListener('pageshow', render)
+      video.removeEventListener('seeked', seek)
+      video.removeEventListener('loadeddata', seek)
+      video.removeEventListener('canplay', seek)
+      opening.inert = false
+      host.style.removeProperty('--exit')
+      host.style.removeProperty('--end')
     }
-  }, [enabled, ref])
-  return useCallback((progress: number) => {
-    target.current = progress
-    schedule.current()
-  }, [])
+  }, [enabled, scene, fail])
 }
